@@ -91,6 +91,19 @@ document.querySelectorAll('.rs-card').forEach(function(c){
 })();
 
 (function(){
+  var lb=document.getElementById('lb'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),num=document.getElementById('lb-n'),set=[],i=0;
+  function show(){var b=set[i];img.src=b.dataset.src;img.alt=b.dataset.cap;cap.textContent=b.dataset.cap;num.textContent=set.length>1?(i+1)+' / '+set.length:'';
+    lb.querySelectorAll('.lb-nav').forEach(function(n){n.hidden=set.length<2});var sc=lb.querySelector('.lb-scroll');sc.classList.remove('unroll');void sc.offsetWidth;sc.classList.add('unroll');var fc=lb.querySelector('figcaption');fc.style.animation='none';void fc.offsetWidth;fc.style.animation='';}
+  document.querySelectorAll('.stp-th').forEach(function(b){b.addEventListener('click',function(){
+    set=[].slice.call(document.querySelectorAll('.stp-th[data-g="'+b.dataset.g+'"]'));i=set.indexOf(b);lb.hidden=false;requestAnimationFrame(function(){lb.classList.add('open')});show();});});
+  function close(){lb.classList.remove('open');setTimeout(function(){lb.hidden=true},250)}
+  lb.querySelectorAll('[data-close]').forEach(function(x){x.addEventListener('click',close)});
+  lb.querySelector('.lb-prev').addEventListener('click',function(){i=(i-1+set.length)%set.length;show()});
+  lb.querySelector('.lb-next').addEventListener('click',function(){i=(i+1)%set.length;show()});
+  document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight'&&set.length>1){i=(i+1)%set.length;show()}if(e.key==='ArrowLeft'&&set.length>1){i=(i-1+set.length)%set.length;show()}});
+})();
+
+(function(){
   document.querySelectorAll('.sy').forEach(function(sec){
   var stage=sec.querySelector('.sy-stage'),steps=[].slice.call(sec.querySelectorAll('.sy-step')),fill=sec.querySelector('.sy-fill'),wrap=sec.querySelector('.sy-steps');
   var ticking=false;
